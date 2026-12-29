@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer"><title>Local setup · Setprint</title>
+  <link rel="icon" href="./logo.svg"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-head"><nav class="wrap" aria-label="Main"><a href="./" class="brand"><img src="./logo.svg" alt="" width="33" height="33">Setprint</a><a href="./">Back to sample</a></nav></header>
+<main class="wrap"><article class="document">
+  <h1>Run Setprint locally</h1>
+  <p>Explore the <a href="./">fictional sample</a> immediately. To see your own training, run the local server on the same computer as your browser. Your account credentials belong on Hevy’s sign-in screen.</p>
+  <h2>1. Get the local edition</h2>
+  <p>Download the source from <a href="https://github.com/Dewforest/Setprint">Dewforest/Setprint</a> and open a terminal in the extracted folder. Use Node.js 22 or later. No package installation is needed.</p>
+  <pre><code>node --test
+node server.mjs</code></pre>
+  <p>Open <a href="http://127.0.0.1:8786/">http://127.0.0.1:8786/</a> to test the sample. Stop the server with Ctrl+C before enabling OAuth.</p>
+  <h2>2. Configure your own OAuth app</h2>
+  <p>Connecting requires access to an authorized Hevy test app. Hevy’s authorization flow needs a server-side client secret. No secret comes with this project.</p>
+  <ol>
+    <li>Use a test app you administer in the <a href="https://developers.hevy.com/apps">Hevy Developer Portal</a>, subject to its app limit and review requirements. Do not replace an existing integration.</li>
+    <li>Register exactly <code>http://127.0.0.1:8786/callback</code>. Select only <strong>Read workouts and exercise history</strong> (<code>read-workout</code>). Leave webhooks off. Do not proceed if the consent screen lists other access.</li>
+    <li>Supply <code>HEVY_CLIENT_ID</code> and <code>HEVY_CLIENT_SECRET</code> to the local Node process using your own secret manager, or run the private prompts below in Bash or Zsh. Input stays hidden. Never put either value in a public page, screenshot or repository.</li>
+  </ol>
+  <pre><code>(
+  printf 'Client ID (hidden) '
+  read -rs HEVY_CLIENT_ID
+  printf '\nClient secret (hidden) '
+  read -rs HEVY_CLIENT_SECRET
+  printf '\n'
+  export HEVY_CLIENT_ID HEVY_CLIENT_SECRET
+  node server.mjs
+)</code></pre>
+  <h2>3. Connect for one snapshot</h2>
+  <p>Open <a href="http://127.0.0.1:8786/">the local page</a>, choose <strong>Connect Hevy</strong>, read the notice and consent if you agree. Sign in on Hevy, review the permission and approve. Check for <strong>Hevy snapshot</strong> in the header. If you decline, Setprint clearly labels the sample.</p>
+  <p>To end the session choose <strong>Disconnect &amp; clear</strong>. Revoke the app separately in Hevy’s profile settings under <strong>Apps and AI plugins</strong>, then stop the server with Ctrl+C. Use this edition only on a private computer. Do not expose the port or use a tunnel.</p>
+  <p><a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="https://developers.hevy.com/authentication">Official OAuth documentation</a></p>
+</article></main>
+</body>
+</html>

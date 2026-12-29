@@ -1,0 +1,9 @@
+{
+  "name": "setprint",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compare two training blocks from a single read-only Hevy snapshot.",
+  "type": "module",
+  "engines": { "node": ">=20.11" },
+  "scripts": { "start": "node server.mjs", "test": "node --test test/*.test.mjs" }
+}

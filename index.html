@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f4f5f3">
+  <title>Setprint · Compare training blocks</title>
+  <meta name="description" content="See what changed between two training blocks, compare reps at the same weight and check what the log leaves out.">
+  <link rel="icon" href="./logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header class="site-head">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="./"><img src="./logo.svg" alt="" width="33" height="33">Setprint</a>
+    <span id="source">Sample data</span>
+    <button id="help" class="plain">How it works</button>
+    <button id="connect" class="primary">Connect Hevy <span aria-hidden="true">↗</span></button>
+    <button id="clear" class="primary" hidden>Disconnect &amp; clear</button>
+  </nav>
+</header>
+<main class="wrap">
+  <div role="status" id="status" hidden></div>
+  <section id="workspace" aria-label="Training comparison" hidden>
+    <div class="intro">
+      <div aria-live="polite">
+        <h1 id="headline"></h1>
+        <p id="lead"></p>
+      </div>
+      <div class="settings">
+        <label class="date-select">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M8 3v5m8-5v5M4 11h16"/></svg>
+          <select id="range" aria-label="Block length"><option value="4">4 vs 4 weeks</option><option value="6" selected>6 vs 6 weeks</option><option value="8">8 vs 8 weeks</option></select>
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 6 5 5 5-5"/></svg>
+        </label>
+        <div class="switch units" aria-label="Weight unit" role="group">
+          <button data-unit="kg" aria-pressed="true">kg</button><button data-unit="lb" aria-pressed="false">lb</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="report" aria-label="Weekly training">
+      <div class="tools">
+        <div class="metric" role="group" aria-label="Measure">
+          <button data-metric="sets" aria-pressed="true">Work sets</button>
+          <button data-metric="reps" aria-pressed="false">Reps</button>
+          <button data-metric="volume" aria-pressed="false">Volume</button>
+        </div>
+        <div class="switch mode" role="group" aria-label="Block comparison">
+          <button data-mode="total" aria-pressed="true">Totals</button>
+          <button data-mode="average" aria-pressed="false">Per logged week</button>
+        </div>
+      </div>
+      <div class="board">
+        <div class="timeline">
+          <div id="periods"></div>
+          <div id="chart" role="group" aria-label="Choose a week to inspect its entries"></div>
+          <div class="plot-caption"><span id="plot-key"></span><span id="hint">Select a week to inspect it</span></div>
+        </div>
+        <div class="legend">
+          <div class="legend-head"><span>Exercise</span><span>Earlier</span><span>Recent</span><span>Change</span></div>
+          <div id="rows"></div>
+          <div id="more"></div>
+          <p id="highlight-help"></p>
+        </div>
+      </div>
+      <div class="notice" id="notice"></div>
+    </section>
+    <div class="below">
+      <section id="repeat" aria-label="Rep comparison"></section>
+      <section id="coverage" aria-label="Log coverage"></section>
+    </div>
+  </section>
+  <noscript>Enable JavaScript to explore this local training comparison.</noscript>
+</main>
+<footer class="wrap site-foot">
+  <span>Setprint · Independent companion for Hevy</span>
+  <div><button class="plain" id="foot-help">How it works</button><a href="./install.html">Local setup</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a></div>
+</footer>
+<dialog id="panel" aria-labelledby="panel-title">
+  <div class="dialog-head">
+    <h2 id="panel-title"></h2>
+    <button class="close" id="close" aria-label="Close dialog">×</button>
+  </div>
+  <div id="content"></div>
+</dialog>
+</body>
+</html>
