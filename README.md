@@ -4,6 +4,8 @@ See which exercises changed between two training blocks, how much a blank week a
 
 [Explore the fictional log](https://dewforest.github.io/Setprint/) · [Local installation](https://dewforest.github.io/Setprint/install.html) · [Privacy](./privacy.html) · [Terms](./terms.html)
 
+[Watch the 69-second walkthrough](https://dewforest.github.io/Setprint/Setprint.mp4) · [English captions](./Setprint.en.srt)
+
 ![Setprint on an invented twelve-week training log](screenshots/01-blocks.png)
 
 ## Try it in one minute

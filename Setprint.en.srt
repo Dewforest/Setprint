@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:04,400
+Did you train more, or just log more weeks?
+
+2
+00:00:04,400 --> 00:00:09,200
+Each tile is one work set. The total rises from 149 to 200.
+
+3
+00:00:09,200 --> 00:00:14,400
+The week of October 26 is blank. Did you train? The log can’t tell.
+
+4
+00:00:14,400 --> 00:00:19,200
+The first block has five logged weeks. The second has six.
+
+5
+00:00:19,200 --> 00:00:23,600
+Per logged week, the increase drops from 34.2% to 11.9%.
+
+6
+00:00:23,600 --> 00:00:28,400
+Bench press rises from 7.8 to 10.7 sets per logged week.
+
+7
+00:00:28,400 --> 00:00:33,000
+Back squat falls from 6.8 to 5.8 sets per logged week.
+
+8
+00:00:33,000 --> 00:00:37,800
+What changed at the same weight? Check bench press at 60 kg.
+
+9
+00:00:37,800 --> 00:00:42,800
+At that load, average reps per set rose from 6.92 to 9.00.
+
+10
+00:00:42,800 --> 00:00:47,600
+Only 287 of 349 work sets have both weight and reps.
+
+11
+00:00:47,600 --> 00:00:53,600
+Two November 23 bench sets have no rep count, so they’re excluded.
+
+12
+00:00:53,600 --> 00:00:58,400
+Volume adds up each recorded weight multiplied by its reps.
+
+13
+00:00:58,400 --> 00:01:02,800
+Every workout shown is fictional. No Hevy account was connected.
+
+14
+00:01:02,800 --> 00:01:08,800
+Run locally with an authorized Hevy test app and read-only access.
